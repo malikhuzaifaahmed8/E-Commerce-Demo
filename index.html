@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manly - The Complete Hygiene Kit | Premium Natural Products</title>
+    <meta name="description" content="Premium natural hygiene products for men. Complete kit with body wash, deodorant, shampoo, and conditioner. Formulated by dermatologists.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="styles.css">
+   <link rel="shortcut icon" href="images/logonew.avif" type="image/x-icon">
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="#" style="text-decoration: none;"> <div class="logo-text">MANLY</div></a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#ingredients">Ingredients</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="action-icon profile-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="action-icon search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="action-icon cart-icon" id="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Add to Cart Button -->
+    <div class="floating-add-to-cart" id="floating-add-to-cart">
+        <div class="price">$148.35</div>
+        <button class="btn">ADD TO CART</button>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">Your Cart</h2>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Shipping Progress Bar -->
+        <div class="shipping-progress" id="shipping-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="progress-amount">$0.00</span>
+                <span class="free-shipping">Free shipping on orders over $99</span>
+            </div>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be dynamically added here -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px; opacity: 0.3;"></i>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cart-total-price">$0.00</span>
+        </div>
+        <button class="checkout-btn">CHECKOUT</button>
+    </div>
+
+    <!-- Black Friday Timer -->
+    <div class="black-friday-timer">
+        <h3>BLACK FRIDAY SALE</h3>
+        <div class="timer">
+            <div class="timer-unit">
+                <span class="timer-value" id="days">00</span>
+                <span class="timer-label">DAYS</span>
+            </div>
+            <div class="timer-unit">
+                <span class="timer-value" id="hours">00</span>
+                <span class="timer-label">HRS</span>
+            </div>
+            <div class="timer-unit">
+                <span class="timer-value" id="minutes">00</span>
+                <span class="timer-label">MINS</span>
+            </div>
+            <div class="timer-unit">
+                <span class="timer-value" id="seconds">00</span>
+                <span class="timer-label">SECS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Icons -->
+    <div class="floating-icons">
+        <div class="floating-icon whatsapp">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="floating-icon chatbot" id="chatbot-icon">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>Manly Assistant</span>
+            </div>
+            <button class="close-chatbot" id="close-chatbot">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="message bot">
+                Hi there! I'm your Manly assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input" placeholder="Type your message...">
+            <button class="send-message" id="send-message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="packages">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <div class="promo-badge">
+                        <span>Save up to 45% + Free Gifts</span>
+                    </div>
+                    <div class="product-carousel">
+                        <div class="carousel-container">
+                            <div class="carousel-slide active">
+                                <img src="images/Frame1984077905.webp" alt="Manly Product">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/Frame1984077908.webp" alt="Manly Product">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="images/Frame_1984077909.webp" alt="Manly Product">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-thumbnails">
+                        <img class="thumb active-thumb" src="images/Frame1984077905.webp">
+                        <img class="thumb" src="images/Frame1984077908.webp">
+                        <img class="thumb" src="images/Frame_1984077909.webp">
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <h1>The Complete Hygiene Kit</h1>
+                    <div class="rating">
+                        <div class="stars">
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                            <span>★</span>
+                        </div>
+                        <span class="review-count">4.9/5 from 2,347 reviews</span>
+                    </div>
+                    <ul class="feature-list">
+                        <li>Body Wash, Deodorant, Shampoo, Conditioner</li>
+                        <li>Long-lasting Fresh Scent</li>
+                        <li>100% Natural Ingredients</li>
+                        <li>Gentle on Sensitive Skin</li>
+                    </ul>
+                    
+                    <div class="product-options">
+                        <div class="option-card active" data-option="3">
+                            <div class="option-badge">Best Deal</div>
+                            <h3>3 Sets</h3>
+                            <p class="price">$148.35</p>
+                            <p class="savings">Save 45%</p>
+                        </div>
+                        <div class="option-card" data-option="2">
+                            <div class="option-badge">Popular</div>
+                            <h3>2 Sets</h3>
+                            <p class="price">$99.90</p>
+                            <p class="savings">Save 30%</p>
+                        </div>
+                        <div class="option-card" data-option="1">
+                            <h3>1 Set</h3>
+                            <p class="price">$59.95</p>
+                            <p class="savings">Save 10%</p>
+                        </div>
+                    </div>
+                    
+                    <div class="subscription-toggle">
+                        <div class="toggle-container">
+                            <span class="toggle-label">One-time purchase</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="subscription-toggle" class="toggle-input">
+                                <label for="subscription-toggle" class="toggle-slider"></label>
+                            </div>
+                            <span class="toggle-label active">Subscribe & Save</span>
+                        </div>
+                        <p class="toggle-description">Get 20% off and free shipping on recurring orders</p>
+                    </div>
+                    
+                    <div class="free-gifts">
+                      
+                        <h3>4 Free Gifts With First Order</h3>
+                        <div class="gifts-grid">
+                            <div class="gift-item">
+                                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Free Gift">
+                                <p>Travel Bag</p>
+                            </div>
+                            <div class="gift-item">
+                                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Free Gift">
+                                <p>Shower Scrubber</p>
+                            </div>
+                            <div class="gift-item">
+                                <img src="https://images.unsplash.com/photo-1594736797933-d0ea3ff8db41?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Free Gift">
+                                <p>Sample Pack</p>
+                            </div>
+                            <div class="gift-item">
+                                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Free Gift">
+                                <p>E-Book</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="cta-button" id="add-to-cart">
+                        ADD TO CART - $148.35
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Every Wash Section -->
+    <section class="every-wash animate-on-scroll">
+        <div class="container">
+            <div class="every-wash-content">
+                <div class="every-wash-image">
+                    <img src="images/Group_43.webp" alt="Manly Product">
+                </div>
+                <div class="every-wash-text">
+                    <h2>Every Wash of Manly Gives You:</h2>
+                    <ul class="ingredients-list">
+                        <li>Harsh Sulfates & Silicones</li>
+                        <li>Drying Alcohols</li>
+                        <li>Synthetic Fragrances</li>
+                        <li>Cheap Detergents</li>
+                        <li class="good">B.O Killing Activated Charcoal</li>
+                        <li class="good">Deep Cleansing Coconut Gluconate</li>
+                        <li class="good">Odour-Blocking Arrowroot Powder</li>
+                        <li class="good">Soothing Aloe Vera</li>
+                    </ul>
+                    <a href="#" class="view-ingredients">View Full Ingredients List</a>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3>Clean Label</h3>
+                            <p>100% natural ingredients with no harmful chemicals</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <h3>Real Manly Scent</h3>
+                            <p>Fresh citrus and cedar scent that lasts all day</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3>Formulated by Dermatologist</h3>
+                            <p>Expertly crafted for sensitive skin</p>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <h3>Unmatched Confidence</h3>
+                            <p>Stay fresh and confident all day long</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="ingredients animate-on-scroll" id="ingredients">
+        <div class="container">
+            <h2 class="section-title">Powerful Natural Ingredients</h2>
+            <div class="ingredients-grid">
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">
+                        <i class="fas fa-bacteria"></i>
+                    </div>
+                    <div class="ingredient-content">
+                        <h3>B.O Killing Activated Charcoal</h3>
+                        <p>Pure, natural activated charcoal that absorbs odour and bacteria at the source. Keeps you fresh and confident all day, without the chemicals.</p>
+                    </div>
+                </div>
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">
+                        <i class="fas fa-pump-soap"></i>
+                    </div>
+                    <div class="ingredient-content">
+                        <h3>Deep Cleansing Coconut Gluconate</h3>
+                        <p>Coconut cleansers lifts sweat, oil, and build-up without stripping. It purifies the scalp and keeps it balanced, so hair feels light, fresh, and healthy.</p>
+                    </div>
+                </div>
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">
+                        <i class="fas fa-fan"></i>
+                    </div>
+                    <div class="ingredient-content">
+                        <h3>Odour-Blocking Arrowroot Powder</h3>
+                        <p>Moisture-absorbing arrowroot powder that keeps you dry and fresh. Helps reduce odour, control sweat, and leave you feeling confident all day.</p>
+                    </div>
+                </div>
+                <div class="ingredient-item">
+                    <div class="ingredient-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="ingredient-content">
+                        <h3>Soothing Aloe Vera</h3>
+                        <p>Natural Aloe Vera to lock in moisture and soothe the skin. Supports healing while leaving skin soft, strong, and nourished.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dermatologist Section -->
+    <section class="dermatologist animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Hygiene That Makes You Smell Unstoppable</h2>
+            <div class="dermatologist-content">
+                <div class="dermatologist-text">
+                    <h2>Recommended By Dermatologist</h2>
+                    <p>The Manly Shower Kit delivers an incredible fresh citrus and cedar scent that eliminates body odour at the source. Unlike grocery store body washes packed with harsh chemicals that strip your skin and make odours worse over time, Manly uses natural ingredients that neutralize bacteria while keeping your skin healthy and smelling fresh.</p>
+                    <p>Our Manly Shower Kit is recommended by Dr. Sophie Langford, a board-certified dermatologist specialising in skin health. With extensive experience in managing skin irritation, dry skin, and teen concerns, Dr. Langford values a hygiene routine that supports natural balance and long-term confidence.</p>
+                </div>
+                <div class="dermatologist-image">
+                    <img src="images/Group.webp" alt="Dermatologist">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="comparison animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Manly vs Generic Store Hygiene</h2>
+            <div class="comparison-table">
+                <div class="table-header">
+                    <div class="table-col manly-col">
+                        <h3>Manly</h3>
+                    </div>
+                    <div class="table-col generic-col">
+                        <h3>Generic Store Hygiene</h3>
+                    </div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col manly-col">
+                        <span class="checkmark">✓</span>
+                        <span>Fights the root cause of BO</span>
+                    </div>
+                    <div class="table-col generic-col">
+                        <span class="xmark">✗</span>
+                        <span>Fights the root cause of BO</span>
+                    </div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col manly-col">
+                        <span class="checkmark">✓</span>
+                        <span>Soothes itchy, irritated skin</span>
+                    </div>
+                    <div class="table-col generic-col">
+                        <span class="xmark">✗</span>
+                        <span>Soothes itchy, irritated skin</span>
+                    </div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col manly-col">
+                        <span class="checkmark">✓</span>
+                        <span>Protects your skin barrier</span>
+                    </div>
+                    <div class="table-col generic-col">
+                        <span class="xmark">✗</span>
+                        <span>Protects your skin barrier</span>
+                    </div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col manly-col">
+                        <span class="checkmark">✓</span>
+                        <span>Made without harsh chemicals</span>
+                    </div>
+                    <div class="table-col generic-col">
+                        <span class="xmark">✗</span>
+                        <span>Made without harsh chemicals</span>
+                    </div>
+                </div>
+                <div class="table-row">
+                    <div class="table-col manly-col">
+                        <span class="checkmark">✓</span>
+                        <span>Daily confidence boost</span>
+                    </div>
+                    <div class="table-col generic-col">
+                        <span class="xmark">✗</span>
+                        <span>Daily confidence boost</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shower Routine -->
+    <section class="routine animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">Simple Shower Routine</h2>
+            <div class="routine-steps">
+                <div class="step">
+                    <div class="step-image">
+                        <video autoplay muted loop>
+                            <source src="images/d653cb3a265e41f28aa1041a49091904.HD-1080p-7.2Mbps-56833797.mp4" type="video/mp4">
+                        </video>
+                        <div class="step-label">1</div>
+                    </div>
+                    <p>Apply shampoo with scrubber for deep cleansing</p>
+                </div>
+                <div class="step">
+                    <div class="step-image">
+                        <video autoplay muted loop>
+                            <source src="images/d5562d95958a4ba880a3cd60a9832395.HD-1080p-7.2Mbps-56833822.mp4" type="video/mp4">
+                        </video>
+                        <div class="step-label">2</div>
+                    </div>
+                    <p>Apply conditioner to nourish and protect hair</p>
+                </div>
+                <div class="step">
+                    <div class="step-image">
+                        <video autoplay muted loop>
+                            <source src="images/aedbe4eaac7e42c49bff8bbc0ef65ca1.HD-1080p-7.2Mbps-56833694.mp4" type="video/mp4">
+                        </video>
+                        <div class="step-label">3</div>
+                    </div>
+                    <p>Use body wash for all-over freshness</p>
+                </div>
+                <div class="step">
+                    <div class="step-image">
+                        <video autoplay muted loop>
+                            <source src="images/23834e91a8f64ebe82ab1f3df64c648f.HD-1080p-7.2Mbps-56833856.mp4" type="video/mp4">
+                        </video>
+                        <div class="step-label">4</div>
+                    </div>
+                    <p>Apply deodorant for all-day protection</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- As Seen On -->
+    <section class="as-seen-on animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">As Seen On</h2>
+            <div class="logos">
+                <div class="logo-item">
+                    <img src="images/Img_a24ca65d-14d3-48e3-aa1f-1c48e336d0dc_600x.avif" alt="CBS News">
+                </div>
+                <div class="logo-item">
+                    <img src="images/Img_2_600x.avif" alt="ABC">
+                </div>
+                <div class="logo-item">
+                    <img src="images/Img_1_600x.avif" alt="MSN">
+                </div>
+                <div class="logo-item">
+                    <img src="images/SVG_600x.avif" alt="Yahoo News">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Features Section -->
+    <section class="features animate-on-scroll">
+        <div class="container">
+            <h2 class="section-title">No Stink, No Battles – All the Confidence</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-bacteria"></i>
+                    </div>
+                    <h3>Kills BO At The Source</h3>
+                    <p>Long-lasting freshness from the source</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Gentle On Sensitive Skin</h3>
+                    <p>All day confidence without irritation</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>100% Natural Ingredients</h3>
+                    <p>No yellow stains on clothes</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <h3>Long-Lasting Freshness</h3>
+                    <p>Stay fresh and BO-free all day</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>All Day Confidence</h3>
+                    <p>Smell your best without the chemicals</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>No Yellow Stains</h3>
+                    <p>Gentle formula that protects clothes</p>
+                </div>
+            </div>
+            
+            <div class="lifestyle-cards">
+                <div class="lifestyle-card">
+                    <div class="card-image">
+                        <img src="images/GOOdrootShampoo_10.webp" alt="Shampoo">
+                    </div>
+                    <h3>SHAMPOO</h3>
+                    <p>Cleanses and nourishes hair without harsh chemicals</p>
+                </div>
+                <div class="lifestyle-card">
+                    <div class="card-image">
+                        <img src="images/ballwash_6.webp" alt="Body Wash">
+                    </div>
+                    <h3>BODY WASH</h3>
+                    <p>Gentle formula that soothes and protects skin</p>
+                </div>
+                <div class="lifestyle-card">
+                    <div class="card-image">
+                        <img src="images/placeholder.webp" alt="Deodorant">
+                    </div>
+                    <h3>DEODORANT</h3>
+                    <p>All-day protection without yellow stains</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials animate-on-scroll" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Why Customers Choose Manly</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial-slides">
+                    <div class="testimonial-slide active">
+                        <div class="rating-bar">
+                            <div class="stars">
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                            </div>
+                            <span class="verified-badge">Verified Buyer</span>
+                        </div>
+                        <blockquote>
+                            "Such a relief for my son! My son uses the kit every morning and I've noticed such a difference. His skin is fresh, he's more confident, and he's looking like a handsome young chap heading off to school."
+                        </blockquote>
+                        <div class="customer">
+                            <strong>Sarah J.</strong>
+                            <span>Verified Purchase</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="rating-bar">
+                            <div class="stars">
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                            </div>
+                            <span class="verified-badge">Verified Buyer</span>
+                        </div>
+                        <blockquote>
+                            "I've struggled with sensitive skin my whole life, but Manly products have been a game-changer. No more irritation, and I stay fresh all day long. Highly recommend!"
+                        </blockquote>
+                        <div class="customer">
+                            <strong>Michael T.</strong>
+                            <span>Verified Purchase</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-slide">
+                        <div class="rating-bar">
+                            <div class="stars">
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                            </div>
+                            <span class="verified-badge">Verified Buyer</span>
+                        </div>
+                        <blockquote>
+                            "The subscription service is fantastic. I never run out of products, and the 20% discount makes it totally worth it. Plus, the free gifts were a nice surprise!"
+                        </blockquote>
+                        <div class="customer">
+                            <strong>David R.</strong>
+                            <span>Verified Purchase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-nav">
+                    <span class="slider-dot active"></span>
+                    <span class="slider-dot"></span>
+                    <span class="slider-dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Section -->
+    <section class="review-section animate-on-scroll">
+        <div class="container">
+            <div class="review-form">
+                <h3>Add Your Review</h3>
+                <div class="rating-input">
+                    <span class="star" data-rating="1">★</span>
+                    <span class="star" data-rating="2">★</span>
+                    <span class="star" data-rating="3">★</span>
+                    <span class="star" data-rating="4">★</span>
+                    <span class="star" data-rating="5">★</span>
+                </div>
+                <div class="form-group">
+                    <label for="review-name">Your Name</label>
+                    <input type="text" id="review-name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="review-text">Your Review</label>
+                    <textarea id="review-text" rows="5" placeholder="Tell us about your experience"></textarea>
+                </div>
+                <button class="submit-review" id="submit-review">Submit Review</button>
+            </div>
+            
+            <div class="user-reviews">
+                <h3>Customer Reviews</h3>
+                <div class="reviews-grid" id="reviews-grid">
+                    <!-- User reviews will be added here dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq animate-on-scroll" id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Isn't it just puberty?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>While puberty can contribute to body odor, our products are designed to address the root causes of BO at any age, providing long-lasting freshness and confidence.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Does it work for all skin types?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, our products are specially formulated with gentle, natural ingredients that work effectively for all skin types, including sensitive skin.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Why are natural ingredients important?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Natural ingredients are gentler on your skin, free from harsh chemicals that can cause irritation, and better for the environment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I use it if I have reactive or sensitive skin?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our formulas are specifically designed to be gentle on sensitive skin while effectively fighting odor and keeping you fresh all day.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does each bottle last?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Each bottle lasts approximately 4-6 weeks with daily use, depending on your usage habits.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is the 60-day money-back guarantee?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>If you're not completely satisfied with your purchase, you can return it within 60 days for a full refund, no questions asked.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How quickly will I see results?</h3>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most customers notice a difference after the first use, with optimal results appearing within the first week of consistent use.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                          <div class="logo">
+                    <a href="#" style="text-decoration: none;"> <div class="logo-text">MANLY</div></a>
+                </div>
+                    <p>Premium hygiene products for the modern man.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-column">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="#">Complete Kit</a></li>
+                            <li><a href="#">Body Wash</a></li>
+                            <li><a href="#">Deodorant</a></li>
+                            <li><a href="#">Shampoo</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Shipping</a></li>
+                            <li><a href="#">Returns</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Our Story</a></li>
+                            <li><a href="#">Ingredients</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Manly. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js">
+     
+    </script>
+</body>
+</html>
